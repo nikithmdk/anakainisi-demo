@@ -450,7 +450,7 @@
       <div class="estimate-label">Ενδεικτική Εκτίμηση Κόστους</div>
       <div class="estimate-range" id="estimateRange">31.500€ – 43.500€</div>
       <div class="estimate-note">
-        * Η εκτίμηση είναι ενδεικτική και διαμορφώνεται οριστικά μετά από δωρεάν αυτοψία και αποτύπωση του χώρου.
+        Η εκτίμηση είναι ενδεικτική και διαμορφώνεται οριστικά μετά από δωρεάν αυτοψία και αποτύπωση του χώρου.
       </div>
     </div>
 
@@ -511,8 +511,8 @@
   </div>
 
   <script>
-    // ΑΛΛΑΞΕ ΑΥΤΟ ΤΟ ΝΟΥΜΕΡΟ ΜΕ ΤΟ ΚΙΝΗΤΟ ΤΗΣ ΕΤΑΙΡΕΙΑΣ ΣΤΟ VIBER (μορφή 3069XXXXXXXX, χωρίς + ή κενά)
-    const COMPANY_VIBER_PHONE = "6947544489";
+    // ΝΟΥΜΕΡΟ ΕΤΑΙΡΕΙΑΣ ΣΤΟ VIBER ΜΕ ΔΙΕΘΝΗ ΚΩΔΙΚΟ 30 (χωρίς + ή κενά)
+    const COMPANY_VIBER_PHONE = "306947544489";
 
     const sqmSlider = document.getElementById("sqmSlider");
     const sqmText = document.getElementById("sqmText");
@@ -692,7 +692,7 @@
 
       toastMsg.style.color = "#c4b5fd";
       toastMsg.textContent = "Ανοίγει το Viber! Το κείμενο αντιγράφηκε αυτόματα — πάτα επικόλληση στη συνομιλία.";
-      window.location.href = `viber://chat?number=%2B${COMPANY_VIBER_PHONE}`;
+      window.location.href = `viber://chat?number=${COMPANY_VIBER_PHONE}`;
     });
 
     copySummaryBtn.addEventListener("click", () => {
