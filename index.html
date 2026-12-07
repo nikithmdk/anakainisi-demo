@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Υπολογισμός Κόστους Ανακαίνισης | Άμεση Εκτίμηση</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --success: #10b981;
+      --viber: #7360f2;
+      --viber-hover: #5b48d9;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      background: var(--accent);
+      color: #0f172a;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .option-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent);
+      color: #fde68a;
+    }
+
+    .slider-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .sqm-value {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .checkbox-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checkbox-item.checked {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .checkbox-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .checkbox-left input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .price-tag {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .estimate-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.14));
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .estimate-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .estimate-range {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .estimate-note {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-primary,
+    .btn-viber,
+    .btn-secondary {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.18s ease;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-viber {
+      background: var(--viber);
+      color: #ffffff;
+    }
+
+    .btn-viber:hover {
+      background: var(--viber-hover);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+      margin-top: 10px;
+    }
+
+    .summary-output {
+      background: var(--card-2);
+      border: 1px dashed #64748b;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #34d399;
+      font-weight: 700;
+      min-height: 20px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">ΔΩΡΕΑΝ ΕΚΤΙΜΗΣΗ ΑΝΑΚΑΙΝΙΣΗΣ</div>
+    <h1>Υπολογίστε το κόστος ανακαίνισης σε 1 λεπτό</h1>
+    <p class="subtitle">
+      Επιλέξτε τα στοιχεία του χώρου σας για άμεση ενδεικτική εκτίμηση κόστους και κλείστε δωρεάν αυτοψία με μηχανικό της εταιρείας.
+    </p>
+
+    <!-- ΒΗΜΑ 1: ΤΥΠΟΣ ΑΚΙΝΗΤΟΥ -->
+    <div class="card">
+      <div class="step-title">
+        <span class="step-num">1</span>
+        Τι είδους ακίνητο αφορά η ανακαίνιση;
+      </div>
+      <div class="grid-2" id="propertyTypeGroup">
+        <button type="button" class="option-btn active" data-value="Διαμέρισμα" data-mult="1">Διαμέρισμα</button>
+        <button type="button" class="option-btn" data-value="Μονοκατοικία / Μεζονέτα" data-mult="1.15">Μονοκατοικία / Μεζονέτα</button>
+        <button type="button" class="option-btn" data-value="Επαγγελματικός Χώρος" data-mult="1.2">Επαγγελματικός Χώρος</button>
+        <button type="button" class="option-btn" data-value="Airbnb / Επενδυτικό" data-mult="1.05">Airbnb / Επενδυτικό</button>
+      </div>
+    </div>
+
+    <!-- ΒΗΜΑ 2: ΤΕΤΡΑΓΩΝΙΚΑ -->
+    <div class="card">
+      <div class="step-title">
+        <span class="step-num">2</span>
+        Πόσα τετραγωνικά μέτρα (τ.μ.) είναι ο χώρος;
+      </div>
+      <div class="slider-box">
+        <div class="slider-header">
+          <span>Επιφάνεια χώρου</span>
+          <span class="sqm-value"><span id="sqmText">75</span> τ.μ.</span>
+        </div>
+        <input type="range" id="sqmSlider" min="20" max="250" step="5" value="75" />
+      </div>
+    </div>
+
+    <!-- ΒΗΜΑ 3: ΕΠΙΠΕΔΟ / ΕΡΓΑΣΙΕΣ -->
+    <div class="card">
+      <div class="step-title">
+        <span class="step-num">3</span>
+        Επιλέξτε επίπεδο ή επιμέρους εργασίες
+      </div>
+
+      <label class="checkbox-item checked" data-key="full">
+        <span class="checkbox-left">
+          <input type="checkbox" id="workFull" checked />
+          Ολική Ανακαίνιση («με το κλειδί στο χέρι»)
+        </span>
+        <span class="price-tag">~420€–580€/τ.μ.</span>
+      </label>
+
+      <label class="checkbox-item" data-key="kitchen">
+        <span class="checkbox-left">
+          <input type="checkbox" id="workKitchen" />
+          Νέα Κουζίνα & Υδραυλικά
+        </span>
+        <span class="price-tag">από 3.500€</span>
+      </label>
+
+      <label class="checkbox-item" data-key="bath">
+        <span class="checkbox-left">
+          <input type="checkbox" id="workBath" />
+          Ανακαίνιση Μπάνιου (πλακάκια, είδη υγιεινής)
+        </span>
+        <span class="price-tag">από 3.200€</span>
+      </label>
+
+      <label class="checkbox-item" data-key="frames">
+        <span class="checkbox-left">
+          <input type="checkbox" id="workFrames" />
+          Κουφώματα / Θερμοπρόσοψη (Εξοικονομώ)
+        </span>
+        <span class="price-tag">~140€–210€/τ.μ.</span>
+      </label>
+
+      <label class="checkbox-item" data-key="paint">
+        <span class="checkbox-left">
+          <input type="checkbox" id="workPaint" />
+          Ελαιοχρωματισμοί & Σπατουλαρίσματα
+        </span>
+        <span class="price-tag">~14€–22€/τ.μ.</span>
+      </label>
+    </div>
+
+    <!-- ΒΗΜΑ 4: ΕΠΙΠΕΔΟ ΥΛΙΚΩΝ -->
+    <div class="card">
+      <div class="step-title">
+        <span class="step-num">4</span>
+        Ποιότητα υλικών που επιθυμείτε
+      </div>
+      <div class="grid-2" id="qualityGroup">
+        <button type="button" class="option-btn" data-value="Οικονομική / Λειτουργική" data-mult="0.88">Οικονομική / Λειτουργική</button>
+        <button type="button" class="option-btn active" data-value="Standard / Ποιοτική" data-mult="1.0">Standard / Ποιοτική</button>
+        <button type="button" class="option-btn" data-value="Premium / Αρχιτεκτονική" data-mult="1.3">Premium / Αρχιτεκτονική</button>
+        <button type="button" class="option-btn" data-value="Δεν είμαι σίγουρος (Θέλω πρόταση)" data-mult="1.0">Θέλω πρόταση μηχανικού</button>
+      </div>
+    </div>
+
+    <!-- ΕΝΔΕΙΚΤΙΚΗ ΕΚΤΙΜΗΣΗ -->
+    <div class="estimate-box">
+      <div class="estimate-label">Ενδεικτική Εκτίμηση Κόστους</div>
+      <div class="estimate-range" id="estimateRange">31.500€ – 43.500€</div>
+      <div class="estimate-note">
+        * Η εκτίμηση είναι ενδεικτική και διαμορφώνεται οριστικά μετά από δωρεάν αυτοψία και αποτύπωση του χώρου.
+      </div>
+    </div>
+
+    <!-- ΒΗΜΑ 5: ΣΤΟΙΧΕΙΑ ΕΠΙΚΟΙΝΩΝΙΑΣ -->
+    <div class="card">
+      <div class="step-title">
+        <span class="step-num">5</span>
+        Ζητήστε αναλυτική προσφορά ή ραντεβού αυτοψίας
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="customerName">Ονοματεπώνυμο *</label>
+          <input type="text" id="customerName" placeholder="π.χ. Γιώργος Παπαδόπουλος" />
+        </div>
+
+        <div class="field">
+          <label for="customerPhone">Τηλέφωνο επικοινωνίας *</label>
+          <input type="tel" id="customerPhone" placeholder="π.χ. 69XXXXXXXX" />
+        </div>
+
+        <div class="field">
+          <label for="customerArea">Περιοχή ακινήτου *</label>
+          <input type="text" id="customerArea" placeholder="π.χ. Ηλιούπολη / Γλυφάδα" />
+        </div>
+
+        <div class="field">
+          <label for="customerTimeline">Πότε θέλετε να ξεκινήσει;</label>
+          <select id="customerTimeline">
+            <option value="Άμεσα (εντός 1 μήνα)">Άμεσα (εντός 1 μήνα)</option>
+            <option value="Σε 1 - 3 μήνες">Σε 1 - 3 μήνες</option>
+            <option value="Αργότερα μέσα στο έτος">Αργότερα μέσα στο έτος</option>
+            <option value="Απλά κάνω έρευνα κόστους">Απλά κάνω έρευνα κόστους</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="customerNotes">Σημειώσεις / Τι έχετε στο μυαλό σας</label>
+          <textarea id="customerNotes" rows="3" placeholder="π.χ. Θέλω αλλαγή διαρρύθμισης, καινούργια ηλεκτρολογικά και προσφορά για Εξοικονομώ..."></textarea>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="generateSummaryBtn">
+        📋 1. Δημιουργία Σύνοψης Προσφοράς
+      </button>
+
+      <button type="button" class="btn-viber" id="viberBtn">
+        💜 2. Αποστολή στο Viber
+      </button>
+
+      <button type="button" class="btn-secondary" id="copySummaryBtn" style="display: none;">
+        Αντιγραφή Κειμένου Αιτήματος
+      </button>
+
+      <div class="toast" id="toastMsg"></div>
+      <div class="summary-output" id="summaryBox"></div>
+    </div>
+  </div>
+
+  <script>
+    // ΑΛΛΑΞΕ ΑΥΤΟ ΤΟ ΝΟΥΜΕΡΟ ΜΕ ΤΟ ΚΙΝΗΤΟ ΤΗΣ ΕΤΑΙΡΕΙΑΣ ΣΤΟ VIBER (μορφή 3069XXXXXXXX, χωρίς + ή κενά)
+    const COMPANY_VIBER_PHONE = "306947544489";
+
+    const sqmSlider = document.getElementById("sqmSlider");
+    const sqmText = document.getElementById("sqmText");
+    const estimateRange = document.getElementById("estimateRange");
+
+    const workFull = document.getElementById("workFull");
+    const workKitchen = document.getElementById("workKitchen");
+    const workBath = document.getElementById("workBath");
+    const workFrames = document.getElementById("workFrames");
+    const workPaint = document.getElementById("workPaint");
+
+    const summaryBox = document.getElementById("summaryBox");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const viberBtn = document.getElementById("viberBtn");
+    const toastMsg = document.getElementById("toastMsg");
+
+    let propertyType = "Διαμέρισμα";
+    let propertyMult = 1.0;
+    let qualityName = "Standard / Ποιοτική";
+    let qualityMult = 1.0;
+
+    function formatEUR(num) {
+      return Math.round(num / 100) * 100;
+    }
+
+    function calculateEstimate() {
+      const sqm = Number(sqmSlider.value);
+      sqmText.textContent = sqm;
+
+      let minCost = 0;
+      let maxCost = 0;
+
+      if (workFull.checked) {
+        minCost += sqm * 420;
+        maxCost += sqm * 580;
+      } else {
+        if (workKitchen.checked) {
+          minCost += 3500;
+          maxCost += 6500;
+        }
+        if (workBath.checked) {
+          minCost += 3200;
+          maxCost += 5800;
+        }
+        if (workFrames.checked) {
+          minCost += sqm * 140;
+          maxCost += sqm * 210;
+        }
+        if (workPaint.checked) {
+          minCost += sqm * 14;
+          maxCost += sqm * 22;
+        }
+      }
+
+      if (minCost === 0 && maxCost === 0) {
+        minCost = sqm * 120;
+        maxCost = sqm * 200;
+      }
+
+      const finalMin = formatEUR(minCost * propertyMult * qualityMult);
+      const finalMax = formatEUR(maxCost * propertyMult * qualityMult);
+
+      estimateRange.textContent =
+        finalMin.toLocaleString("el-GR") + "€ – " + finalMax.toLocaleString("el-GR") + "€";
+
+      return { sqm, finalMin, finalMax };
+    }
+
+    function getSelectedWorks() {
+      const list = [];
+      if (workFull.checked) list.push("Ολική Ανακαίνιση");
+      if (workKitchen.checked) list.push("Νέα Κουζίνα & Υδραυλικά");
+      if (workBath.checked) list.push("Ανακαίνιση Μπάνιου");
+      if (workFrames.checked) list.push("Κουφώματα / Θερμοπρόσοψη");
+      if (workPaint.checked) list.push("Ελαιοχρωματισμοί");
+      return list.length ? list.join(", ") : "Ενδεικτική εκτίμηση χώρου";
+    }
+
+    function buildSummaryText() {
+      const { sqm, finalMin, finalMax } = calculateEstimate();
+      const name = document.getElementById("customerName").value.trim() || "Μη συμπληρωμένο";
+      const phone = document.getElementById("customerPhone").value.trim() || "Μη συμπληρωμένο";
+      const area = document.getElementById("customerArea").value.trim() || "Μη συμπληρωμένη";
+      const timeline = document.getElementById("customerTimeline").value;
+      const notes = document.getElementById("customerNotes").value.trim() || "Καμία επιπλέον σημείωση";
+
+      return (
+        `ΝΕΟ ΑΙΤΗΜΑ ΠΡΟΣΦΟΡΑΣ ΑΝΑΚΑΙΝΙΣΗΣ\n` +
+        `------------------------------------\n` +
+        `• Πελάτης: ${name}\n` +
+        `• Τηλέφωνο: ${phone}\n` +
+        `• Περιοχή: ${area}\n` +
+        `• Ακίνητο: ${propertyType} (${sqm} τ.μ.)\n` +
+        `• Εργασίες: ${getSelectedWorks()}\n` +
+        `• Ποιότητα υλικών: ${qualityName}\n` +
+        `• Ενδεικτικό κόστος: ${finalMin.toLocaleString("el-GR")}€ – ${finalMax.toLocaleString("el-GR")}€\n` +
+        `• Χρονικός ορίζοντας: ${timeline}\n` +
+        `• Σημειώσεις: ${notes}`
+      );
+    }
+
+    function validateContact() {
+      const phone = document.getElementById("customerPhone").value.trim();
+      const name = document.getElementById("customerName").value.trim();
+      if (!name || !phone) {
+        toastMsg.style.color = "#fbbf24";
+        toastMsg.textContent = "Συμπλήρωσε πρώτα Όνομα και Τηλέφωνο για να φτιαχτεί το αίτημα.";
+        return false;
+      }
+      return true;
+    }
+
+    function showSummaryBox(text) {
+      summaryBox.textContent = text;
+      summaryBox.style.display = "block";
+      copySummaryBtn.style.display = "inline-flex";
+    }
+
+    function setupOptionGroup(groupId, onSelect) {
+      const buttons = document.querySelectorAll(`#${groupId} .option-btn`);
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          onSelect(btn.dataset.value, parseFloat(btn.dataset.mult));
+          calculateEstimate();
+        });
+      });
+    }
+
+    setupOptionGroup("propertyTypeGroup", (val, mult) => {
+      propertyType = val;
+      propertyMult = mult;
+    });
+
+    setupOptionGroup("qualityGroup", (val, mult) => {
+      qualityName = val;
+      qualityMult = mult;
+    });
+
+    document.querySelectorAll(".checkbox-item").forEach((item) => {
+      const cb = item.querySelector("input[type='checkbox']");
+      cb.addEventListener("change", () => {
+        if (cb.id === "workFull" && cb.checked) {
+          [workKitchen, workBath, workFrames, workPaint].forEach((sub) => {
+            sub.checked = false;
+            sub.closest(".checkbox-item").classList.remove("checked");
+          });
+        } else if (cb.id !== "workFull" && cb.checked) {
+          workFull.checked = false;
+          workFull.closest(".checkbox-item").classList.remove("checked");
+        }
+
+        item.classList.toggle("checked", cb.checked);
+        calculateEstimate();
+      });
+    });
+
+    sqmSlider.addEventListener("input", calculateEstimate);
+
+    document.getElementById("generateSummaryBtn").addEventListener("click", () => {
+      if (!validateContact()) return;
+      const text = buildSummaryText();
+      showSummaryBox(text);
+      toastMsg.style.color = "#34d399";
+      toastMsg.textContent = "Η σύνοψη δημιουργήθηκε! Πάτα «Αποστολή στο Viber».";
+    });
+
+    viberBtn.addEventListener("click", () => {
+      if (!validateContact()) return;
+      const text = buildSummaryText();
+      showSummaryBox(text);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+
+      toastMsg.style.color = "#c4b5fd";
+      toastMsg.textContent = "Ανοίγει το Viber! Το κείμενο αντιγράφηκε αυτόματα — πάτα επικόλληση στη συνομιλία.";
+      window.location.href = `viber://chat?number=%2B${COMPANY_VIBER_PHONE}`;
+    });
+
+    copySummaryBtn.addEventListener("click", () => {
+      const text = buildSummaryText();
+      navigator.clipboard.writeText(text).then(() => {
+        toastMsg.style.color = "#34d399";
+        toastMsg.textContent = "Αντιγράφηκε στο πρόχειρο!";
+      });
+    });
+
+    calculateEstimate();
+  </script>
+</body>
+</html>
