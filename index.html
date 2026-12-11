@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Υπολογισμός Κόστους Ανακαίνισης & Εργασιών | Άμεση Εκτίμηση</title>
   <style>
     :root {
@@ -14,8 +15,8 @@
       --accent: #f59e0b;
       --accent-hover: #d97706;
       --success: #10b981;
-      --viber: #7360f2;
-      --viber-hover: #5b48d9;
+      --call: #16a34a;
+      --call-hover: #15803d;
       --border: #334155;
     }
 
@@ -324,7 +325,7 @@
     }
 
     .btn-primary,
-    .btn-viber,
+    .btn-call,
     .btn-secondary {
       border: none;
       border-radius: 12px;
@@ -332,7 +333,7 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.18s ease;
+      transition: transform 0.12s ease, opacity 0.18s ease, background-color 0.18s ease;
       text-align: center;
       text-decoration: none;
       display: inline-flex;
@@ -340,6 +341,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
+      min-height: 48px;
     }
 
     .btn-primary {
@@ -352,13 +354,13 @@
       background: var(--accent-hover);
     }
 
-    .btn-viber {
-      background: var(--viber);
+    .btn-call {
+      background: var(--call);
       color: #ffffff;
     }
 
-    .btn-viber:hover {
-      background: var(--viber-hover);
+    .btn-call:hover {
+      background: var(--call-hover);
     }
 
     .btn-secondary {
@@ -395,7 +397,7 @@
     <div class="badge">ΔΩΡΕΑΝ ΕΝΔΕΙΚΤΙΚΗ ΕΚΤΙΜΗΣΗ</div>
     <h1>Υπολογίστε το κόστος ανακαίνισης & εργασιών</h1>
     <p class="subtitle">
-      Επιλέξτε ακίνητο, τετραγωνικά και εργασίες από τις κατηγορίες της εταιρείας για άμεση ενδεικτική εκτίμηση και αποστολή αιτήματος.
+      Επιλέξτε ακίνητο, τετραγωνικά και εργασίες από τις κατηγορίες της εταιρείας για άμεση ενδεικτική εκτίμηση και επικοινωνία.
     </p>
 
     <!-- ΒΗΜΑ 1: ΤΥΠΟΣ ΑΚΙΝΗΤΟΥ -->
@@ -758,9 +760,9 @@
         1. Δημιουργία Σύνοψης Προσφοράς
       </button>
 
-      <button type="button" class="btn-viber" id="viberBtn">
-        2. Αποστολή στο Viber
-      </button>
+      <a class="btn-call" id="callBtn" href="tel:+306947544489">
+        2. Κλήση στο Κινητό (+30 694 754 4489)
+      </a>
 
       <button type="button" class="btn-secondary" id="copySummaryBtn" style="display: none;">
         Αντιγραφή Κειμένου Αιτήματος
@@ -772,8 +774,9 @@
   </div>
 
   <script>
-    // ΝΟΥΜΕΡΟ ΕΤΑΙΡΕΙΑΣ ΣΤΟ VIBER ΜΕ ΔΙΕΘΝΗ ΚΩΔΙΚΟ 30 (χωρίς + ή κενά)
-    const COMPANY_VIBER_PHONE = "306947544489";
+    // ΚΙΝΗΤΟ ΕΤΑΙΡΕΙΑΣ ΣΕ ΔΙΕΘΝΗ ΜΟΡΦΗ (+30 + 10 ΨΗΦΙΑ)
+    const COMPANY_MOBILE_E164 = "+306947544489";
+    const COMPANY_MOBILE_DISPLAY = "+30 694 754 4489";
 
     const WORKS = [
       // 01 · Ανακαινίσεις & Κατασκευές
@@ -819,8 +822,11 @@
 
     const summaryBox = document.getElementById("summaryBox");
     const copySummaryBtn = document.getElementById("copySummaryBtn");
-    const viberBtn = document.getElementById("viberBtn");
+    const callBtn = document.getElementById("callBtn");
     const toastMsg = document.getElementById("toastMsg");
+
+    callBtn.href = `tel:${COMPANY_MOBILE_E164}`;
+    callBtn.textContent = `2. Κλήση στο Κινητό (${COMPANY_MOBILE_DISPLAY})`;
 
     let propertyType = "Διαμέρισμα";
     let propertyMult = 1.0;
@@ -926,17 +932,6 @@
       );
     }
 
-    function validateContact() {
-      const phone = document.getElementById("customerPhone").value.trim();
-      const name = document.getElementById("customerName").value.trim();
-      if (!name || !phone) {
-        toastMsg.style.color = "#fbbf24";
-        toastMsg.textContent = "Συμπλήρωσε πρώτα Όνομα και Τηλέφωνο για να φτιαχτεί το αίτημα.";
-        return false;
-      }
-      return true;
-    }
-
     function showSummaryBox(text) {
       summaryBox.textContent = text;
       summaryBox.style.display = "block";
@@ -944,7 +939,7 @@
     }
 
     async function copyToClipboard(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
         try {
           await navigator.clipboard.writeText(text);
           return true;
@@ -957,6 +952,7 @@
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
       textarea.select();
+      textarea.setSelectionRange(0, 99999);
       try {
         const ok = document.execCommand("copy");
         document.body.removeChild(textarea);
@@ -1017,24 +1013,22 @@
 
     sqmSlider.addEventListener("input", calculateEstimate);
 
-    document.getElementById("generateSummaryBtn").addEventListener("click", () => {
-      if (!validateContact()) return;
+    document.getElementById("generateSummaryBtn").addEventListener("click", async () => {
       const text = buildSummaryText();
       showSummaryBox(text);
+      const copied = await copyToClipboard(text);
       toastMsg.style.color = "#34d399";
-      toastMsg.textContent = "Η σύνοψη δημιουργήθηκε! Πάτα «2. Αποστολή στο Viber» ή «Αντιγραφή Κειμένου Αιτήματος».";
+      toastMsg.textContent = copied
+        ? "Η σύνοψη δημιουργήθηκε και αντιγράφηκε στο πρόχειρο! Μπορείς να καλέσεις ή να επικολλήσεις το κείμενο."
+        : "Η σύνοψη δημιουργήθηκε! Μπορείς να καλέσεις ή να πατήσεις «Αντιγραφή Κειμένου Αιτήματος».";
     });
 
-    viberBtn.addEventListener("click", async () => {
-      if (!validateContact()) return;
+    callBtn.addEventListener("click", async () => {
       const text = buildSummaryText();
       showSummaryBox(text);
-
       await copyToClipboard(text);
-
-      toastMsg.style.color = "#c4b5fd";
-      toastMsg.textContent = "Ανοίγει το Viber! Το κείμενο αντιγράφηκε — κάνε επικόλληση στη συνομιλία.";
-      window.location.href = `viber://chat?number=${encodeURIComponent(COMPANY_VIBER_PHONE)}`;
+      toastMsg.style.color = "#86efac";
+      toastMsg.textContent = `Ανοίγει κλήση προς ${COMPANY_MOBILE_DISPLAY} — η σύνοψη αντιγράφηκε και στο πρόχειρο.`;
     });
 
     copySummaryBtn.addEventListener("click", async () => {
