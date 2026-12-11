@@ -369,6 +369,10 @@
       margin-top: 10px;
     }
 
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
     .summary-output {
       background: var(--card-2);
       border: 1px dashed #64748b;
@@ -761,7 +765,7 @@
       </button>
 
       <a class="btn-call" id="callBtn" href="tel:+306947574489">
-        2. Κλήση στο Κινητό (+30 694 754 4489)
+        2. Κλήση στο Κινητό (+306947574489)
       </a>
 
       <button type="button" class="btn-secondary" id="copySummaryBtn" style="display: none;">
@@ -774,13 +778,12 @@
   </div>
 
   <script>
-    // ΚΙΝΗΤΟ ΕΤΑΙΡΕΙΑΣ ΣΕ ΔΙΕΘΝΗ ΜΟΡΦΗ (+30 + 10 ΨΗΦΙΑ)
     const COMPANY_MOBILE_E164 = "+306947574489";
-    const COMPANY_MOBILE_DISPLAY = "+30 694 754 4489";
+    const COMPANY_MOBILE_DISPLAY = "+306947574489";
 
     const WORKS = [
       // 01 · Ανακαινίσεις & Κατασκευές
-      { id: "workFullReno", category: "Ανακαινίσεις & Κατασκευές", label: "Ολική Ανακαίνιση & Κατασκευή", mode: "sqm", min: 700, max: 1150, exclusiveFull: true },
+      { id: "workFullReno", category: "Ανακαινίσεις & Κατασκευές", label: "Ολική Ανακαίνιση & Κατασκευή", mode: "sqm", min: 700, max: 1150 },
       { id: "workStudyDesign", category: "Ανακαινίσεις & Κατασκευές", label: "Μελέτη, Σχεδιασμός & Διακόσμηση", mode: "sqm", min: 35, max: 75 },
       { id: "workEnergyUpgrade", category: "Ανακαινίσεις & Κατασκευές", label: "Ενεργειακή Αναβάθμιση / Αναπαλαίωση", mode: "sqm", min: 120, max: 260 },
       { id: "workFacadeRepair", category: "Ανακαινίσεις & Κατασκευές", label: "Επισκευές Όψεων", mode: "sqm", min: 25, max: 55 },
@@ -820,6 +823,7 @@
     const estimateRange = document.getElementById("estimateRange");
     const estimateBreakdown = document.getElementById("estimateBreakdown");
 
+    const generateSummaryBtn = document.getElementById("generateSummaryBtn");
     const summaryBox = document.getElementById("summaryBox");
     const copySummaryBtn = document.getElementById("copySummaryBtn");
     const callBtn = document.getElementById("callBtn");
@@ -868,33 +872,31 @@
         }
       });
 
-      const finalMin = formatEUR(minCost * propertyMult * qualityMult);
-      const finalMax = formatEUR(maxCost * propertyMult * qualityMult);
+      const factor = propertyMult * qualityMult;
+      const finalMin = formatEUR(minCost * factor);
+      const finalMax = formatEUR(maxCost * factor);
 
       if (hasNumeric && !hasCustom) {
         estimateRange.textContent =
-          finalMin.toLocaleString("el-GR") + "€ – " + finalMax.toLocaleString("el-GR") + "€";
-        estimateBreakdown.textContent = `Επιλεγμένες εργασίες: ${selected.length} · Συντελεστής υλικών/ακινήτου: x${(propertyMult * qualityMult).toFixed(2)}`;
+          `${finalMin.toLocaleString("el-GR")}€ – ${finalMax.toLocaleString("el-GR")}€`;
+        estimateBreakdown.textContent =
+          `Επιλεγμένες εργασίες: ${selected.length} · Συντελεστής υλικών/ακινήτου: x${factor.toFixed(2)}`;
       } else if (hasNumeric && hasCustom) {
         estimateRange.textContent =
-          finalMin.toLocaleString("el-GR") + "€ – " + finalMax.toLocaleString("el-GR") + "€ + Ειδικά έργα";
-        estimateBreakdown.textContent = "Τα ειδικά έργα που επιλέξατε κοστολογούνται επιπλέον κατόπιν αυτοψίας/μελέτης.";
+          `${finalMin.toLocaleString("el-GR")}€ – ${finalMax.toLocaleString("el-GR")}€ + Ειδικά έργα`;
+        estimateBreakdown.textContent =
+          "Τα ειδικά έργα που επιλέξατε κοστολογούνται επιπλέον κατόπιν αυτοψίας/μελέτης.";
       } else if (hasCustom) {
         estimateRange.textContent = "Κατόπιν μελέτης / αυτοψίας";
-        estimateBreakdown.textContent = "Οι επιλεγμένες ειδικές εργασίες απαιτούν τεχνική αποτύπωση ή μελέτη.";
+        estimateBreakdown.textContent =
+          "Οι επιλεγμένες ειδικές εργασίες απαιτούν τεχνική αποτύπωση ή μελέτη.";
       } else {
         estimateRange.textContent = "Επιλέξτε εργασία";
-        estimateBreakdown.textContent = "Επιλέξτε μία ή περισσότερες εργασίες στο Βήμα 3 για ενδεικτικό υπολογισμό.";
+        estimateBreakdown.textContent =
+          "Επιλέξτε μία ή περισσότερες εργασίες στο Βήμα 3 για ενδεικτικό υπολογισμό.";
       }
 
-      return {
-        sqm,
-        selected,
-        hasNumeric,
-        hasCustom,
-        finalMin,
-        finalMax
-      };
+      return { sqm, selected, hasNumeric, hasCustom, finalMin, finalMax };
     }
 
     function getSelectedWorksText(selected) {
@@ -943,8 +945,9 @@
         try {
           await navigator.clipboard.writeText(text);
           return true;
-        } catch (err) {}
+        } catch (_) {}
       }
+
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.setAttribute("readonly", "");
@@ -952,92 +955,74 @@
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
       textarea.select();
-      textarea.setSelectionRange(0, 99999);
+      textarea.setSelectionRange(0, textarea.value.length);
+
       try {
-        const ok = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        return ok;
-      } catch (err) {
-        document.body.removeChild(textarea);
+        return document.execCommand("copy");
+      } catch (_) {
         return false;
+      } finally {
+        document.body.removeChild(textarea);
       }
     }
 
-    function setupOptionGroup(groupId, onSelect) {
+    function bindOptionGroup(groupId, onSelect) {
       const buttons = document.querySelectorAll(`#${groupId} .option-btn`);
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
           buttons.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          onSelect(btn.dataset.value, parseFloat(btn.dataset.mult));
+          onSelect(btn.dataset.value, Number(btn.dataset.mult || 1));
           calculateEstimate();
         });
       });
     }
 
-    setupOptionGroup("propertyTypeGroup", (val, mult) => {
+    bindOptionGroup("propertyTypeGroup", (val, mult) => {
       propertyType = val;
       propertyMult = mult;
     });
 
-    setupOptionGroup("qualityGroup", (val, mult) => {
+    bindOptionGroup("qualityGroup", (val, mult) => {
       qualityName = val;
       qualityMult = mult;
     });
 
-    document.querySelectorAll(".checkbox-item").forEach((item) => {
-      const cb = item.querySelector("input[type='checkbox']");
-      cb.addEventListener("change", () => {
-        if (cb.id === "workFullReno" && cb.checked) {
-          WORKS.forEach((w) => {
-            if (w.id !== "workFullReno") {
-              const otherCb = document.getElementById(w.id);
-              if (otherCb) {
-                otherCb.checked = false;
-                otherCb.closest(".checkbox-item").classList.remove("checked");
-              }
-            }
-          });
-        } else if (cb.id !== "workFullReno" && cb.checked) {
-          const fullCb = document.getElementById("workFullReno");
-          if (fullCb) {
-            fullCb.checked = false;
-            fullCb.closest(".checkbox-item").classList.remove("checked");
-          }
-        }
+    sqmSlider.addEventListener("input", calculateEstimate);
 
-        item.classList.toggle("checked", cb.checked);
+    document.querySelectorAll(".checkbox-item").forEach((item) => {
+      const input = item.querySelector('input[type="checkbox"]');
+      if (!input) return;
+
+      input.addEventListener("change", () => {
+        item.classList.toggle("checked", input.checked);
         calculateEstimate();
       });
     });
 
-    sqmSlider.addEventListener("input", calculateEstimate);
+    generateSummaryBtn.addEventListener("click", () => {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const area = document.getElementById("customerArea").value.trim();
 
-    document.getElementById("generateSummaryBtn").addEventListener("click", async () => {
-      const text = buildSummaryText();
-      showSummaryBox(text);
-      const copied = await copyToClipboard(text);
-      toastMsg.style.color = "#34d399";
-      toastMsg.textContent = copied
-        ? "Η σύνοψη δημιουργήθηκε και αντιγράφηκε στο πρόχειρο! Μπορείς να καλέσεις ή να επικολλήσεις το κείμενο."
-        : "Η σύνοψη δημιουργήθηκε! Μπορείς να καλέσεις ή να πατήσεις «Αντιγραφή Κειμένου Αιτήματος».";
-    });
+      if (!name || !phone || !area) {
+        toastMsg.style.color = "#fbbf24";
+        toastMsg.textContent = "Συμπληρώστε Ονοματεπώνυμο, Τηλέφωνο και Περιοχή για πλήρη σύνοψη.";
+      } else {
+        toastMsg.style.color = "#34d399";
+        toastMsg.textContent = "Η σύνοψη δημιουργήθηκε. Μπορείτε να την αντιγράψετε ή να καλέσετε.";
+      }
 
-    callBtn.addEventListener("click", async () => {
-      const text = buildSummaryText();
-      showSummaryBox(text);
-      await copyToClipboard(text);
-      toastMsg.style.color = "#86efac";
-      toastMsg.textContent = `Ανοίγει κλήση προς ${COMPANY_MOBILE_DISPLAY} — η σύνοψη αντιγράφηκε και στο πρόχειρο.`;
+      showSummaryBox(buildSummaryText());
     });
 
     copySummaryBtn.addEventListener("click", async () => {
-      const text = buildSummaryText();
+      const text = summaryBox.textContent || buildSummaryText();
       const copied = await copyToClipboard(text);
       toastMsg.style.color = copied ? "#34d399" : "#fbbf24";
       toastMsg.textContent = copied
-        ? "Αντιγράφηκε στο πρόχειρο!"
-        : "Δεν ήταν δυνατή η αυτόματη αντιγραφή — μπορείς να αντιγράψεις το κείμενο από το πλαίσιο σύνοψης.";
+        ? "Το κείμενο αιτήματος αντιγράφηκε στο πρόχειρο."
+        : "Δεν κατέστη δυνατή η αυτόματη αντιγραφή. Επιλέξτε και αντιγράψτε το κείμενο χειροκίνητα.";
     });
 
     calculateEstimate();
