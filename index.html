@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Υπολογισμός Κόστους Ανακαίνισης | Άμεση Εκτίμηση</title>
+  <title>Υπολογισμός Κόστους Ανακαίνισης & Εργασιών | Άμεση Εκτίμηση</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -34,7 +34,7 @@
     }
 
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -157,15 +157,48 @@
       cursor: pointer;
     }
 
+    .category-block {
+      margin-bottom: 18px;
+    }
+
+    .category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-header {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fbbf24;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .category-hint {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
     .checkbox-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--card-2);
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
@@ -192,12 +225,15 @@
       height: 18px;
       accent-color: var(--accent);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .price-tag {
       font-size: 12px;
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
+      text-align: right;
     }
 
     .estimate-box {
@@ -218,10 +254,18 @@
     }
 
     .estimate-range {
-      font-size: clamp(26px, 5vw, 38px);
+      font-size: clamp(24px, 4.8vw, 36px);
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .estimate-breakdown {
+      font-size: 13px;
+      color: #a7f3d0;
+      margin-bottom: 8px;
+      font-weight: 600;
     }
 
     .estimate-note {
@@ -348,23 +392,23 @@
 </head>
 <body>
   <div class="container">
-    <div class="badge">ΔΩΡΕΑΝ ΕΚΤΙΜΗΣΗ ΑΝΑΚΑΙΝΙΣΗΣ</div>
-    <h1>Υπολογίστε το κόστος ανακαίνισης σε 1 λεπτό</h1>
+    <div class="badge">ΔΩΡΕΑΝ ΕΝΔΕΙΚΤΙΚΗ ΕΚΤΙΜΗΣΗ</div>
+    <h1>Υπολογίστε το κόστος ανακαίνισης & εργασιών</h1>
     <p class="subtitle">
-      Επιλέξτε τα στοιχεία του χώρου σας για άμεση ενδεικτική εκτίμηση κόστους και κλείστε δωρεάν αυτοψία με μηχανικό της εταιρείας.
+      Επιλέξτε ακίνητο, τετραγωνικά και εργασίες από τις κατηγορίες της εταιρείας για άμεση ενδεικτική εκτίμηση και αποστολή αιτήματος.
     </p>
 
     <!-- ΒΗΜΑ 1: ΤΥΠΟΣ ΑΚΙΝΗΤΟΥ -->
     <div class="card">
       <div class="step-title">
         <span class="step-num">1</span>
-        Τι είδους ακίνητο αφορά η ανακαίνιση;
+        Τι είδους ακίνητο αφορά η εργασία;
       </div>
       <div class="grid-2" id="propertyTypeGroup">
         <button type="button" class="option-btn active" data-value="Διαμέρισμα" data-mult="1">Διαμέρισμα</button>
         <button type="button" class="option-btn" data-value="Μονοκατοικία / Μεζονέτα" data-mult="1.15">Μονοκατοικία / Μεζονέτα</button>
         <button type="button" class="option-btn" data-value="Επαγγελματικός Χώρος" data-mult="1.2">Επαγγελματικός Χώρος</button>
-        <button type="button" class="option-btn" data-value="Airbnb / Επενδυτικό" data-mult="1.05">Airbnb / Επενδυτικό</button>
+        <button type="button" class="option-btn" data-value="Πολυκατοικία / Κτίριο" data-mult="1.1">Πολυκατοικία / Κτίριο</button>
       </div>
     </div>
 
@@ -372,85 +416,302 @@
     <div class="card">
       <div class="step-title">
         <span class="step-num">2</span>
-        Πόσα τετραγωνικά μέτρα (τ.μ.) είναι ο χώρος;
+        Επιφάνεια χώρου ή εργασίας (τ.μ.)
       </div>
       <div class="slider-box">
         <div class="slider-header">
-          <span>Επιφάνεια χώρου</span>
+          <span>Ενδεικτική επιφάνεια</span>
           <span class="sqm-value"><span id="sqmText">75</span> τ.μ.</span>
         </div>
         <input type="range" id="sqmSlider" min="20" max="250" step="5" value="75" />
       </div>
     </div>
 
-    <!-- ΒΗΜΑ 3: ΕΠΙΠΕΔΟ / ΕΡΓΑΣΙΕΣ -->
+    <!-- ΒΗΜΑ 3: ΕΡΓΑΣΙΕΣ ΑΝΑ ΚΑΤΗΓΟΡΙΑ ΕΤΑΙΡΕΙΑΣ -->
     <div class="card">
       <div class="step-title">
         <span class="step-num">3</span>
-        Επιλέξτε επίπεδο ή επιμέρους εργασίες
+        Επιλέξτε εργασίες ανά κατηγορία
       </div>
 
-      <label class="checkbox-item checked" data-key="full">
-        <span class="checkbox-left">
-          <input type="checkbox" id="workFull" checked />
-          Ολική Ανακαίνιση («με το κλειδί στο χέρι»)
-        </span>
-        <span class="price-tag">~420€–580€/τ.μ.</span>
-      </label>
+      <!-- ΚΑΤΗΓΟΡΙΑ 01 -->
+      <div class="category-block">
+        <div class="category-header">
+          <span>01 · Ανακαινίσεις & Κατασκευές</span>
+          <span class="category-hint">Κύρια πακέτα & αναβαθμίσεις</span>
+        </div>
 
-      <label class="checkbox-item" data-key="kitchen">
-        <span class="checkbox-left">
-          <input type="checkbox" id="workKitchen" />
-          Νέα Κουζίνα & Υδραυλικά
-        </span>
-        <span class="price-tag">από 3.500€</span>
-      </label>
+        <label class="checkbox-item checked" data-key="full_reno">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workFullReno" checked />
+            Ολική Ανακαίνιση & Κατασκευή
+          </span>
+          <span class="price-tag">700€–1.150€/τ.μ.</span>
+        </label>
 
-      <label class="checkbox-item" data-key="bath">
-        <span class="checkbox-left">
-          <input type="checkbox" id="workBath" />
-          Ανακαίνιση Μπάνιου (πλακάκια, είδη υγιεινής)
-        </span>
-        <span class="price-tag">από 3.200€</span>
-      </label>
+        <label class="checkbox-item" data-key="study_design">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workStudyDesign" />
+            Μελέτη, Σχεδιασμός & Διακόσμηση
+          </span>
+          <span class="price-tag">35€–75€/τ.μ.</span>
+        </label>
 
-      <label class="checkbox-item" data-key="frames">
-        <span class="checkbox-left">
-          <input type="checkbox" id="workFrames" />
-          Κουφώματα / Θερμοπρόσοψη (Εξοικονομώ)
-        </span>
-        <span class="price-tag">~140€–210€/τ.μ.</span>
-      </label>
+        <label class="checkbox-item" data-key="energy_upgrade">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workEnergyUpgrade" />
+            Ενεργειακή Αναβάθμιση / Αναπαλαίωση
+          </span>
+          <span class="price-tag">120€–260€/τ.μ.</span>
+        </label>
 
-      <label class="checkbox-item" data-key="paint">
-        <span class="checkbox-left">
-          <input type="checkbox" id="workPaint" />
-          Ελαιοχρωματισμοί & Σπατουλαρίσματα
-        </span>
-        <span class="price-tag">~14€–22€/τ.μ.</span>
-      </label>
+        <label class="checkbox-item" data-key="facade_repair">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workFacadeRepair" />
+            Επισκευές Όψεων
+          </span>
+          <span class="price-tag">25€–55€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="thermoprosopsi">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workThermoprosopsi" />
+            Θερμοπρόσοψη
+          </span>
+          <span class="price-tag">45€–85€/τ.μ.</span>
+        </label>
+      </div>
+
+      <!-- ΚΑΤΗΓΟΡΙΑ 02 -->
+      <div class="category-block">
+        <div class="category-header">
+          <span>02 · Οικοδομικές & Τεχνικές Εργασίες</span>
+          <span class="category-hint">Υποδομές, κουφώματα & επιφάνειες</span>
+        </div>
+
+        <label class="checkbox-item" data-key="security_door">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workSecurityDoor" />
+            Πόρτες Ασφαλείας
+          </span>
+          <span class="price-tag">550€–1.300€</span>
+        </label>
+
+        <label class="checkbox-item" data-key="demolition">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workDemolition" />
+            Αποξηλώσεις
+          </span>
+          <span class="price-tag">12€–25€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="painting">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workPainting" />
+            Χρωματισμοί (Ελαιοχρωματισμοί)
+          </span>
+          <span class="price-tag">5€–16€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="floors">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workFloors" />
+            Επενδύσεις Δαπέδων
+          </span>
+          <span class="price-tag">20€–65€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="electrical">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workElectrical" />
+            Ηλεκτρολογικά
+          </span>
+          <span class="price-tag">35€–75€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="plumbing">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workPlumbing" />
+            Υδραυλικά
+          </span>
+          <span class="price-tag">40€–85€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="aluminum">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workAluminum" />
+            Αλουμίνια (Κουφώματα)
+          </span>
+          <span class="price-tag">280€–650€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="drywall">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workDrywall" />
+            Γυψοσανίδες
+          </span>
+          <span class="price-tag">18€–150€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="thermal_insulation">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workThermalInsulation" />
+            Θερμομόνωση / Στεγανοποίηση
+          </span>
+          <span class="price-tag">16€–50€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="cement_screed">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workCementScreed" />
+            Τσιμεντοκονίες / Πατητή
+          </span>
+          <span class="price-tag">10€–25€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="industrial_floors">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workIndustrialFloors" />
+            Βιομηχανικά Δάπεδα
+          </span>
+          <span class="price-tag">22€–48€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="garage_door">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workGarageDoor" />
+            Γκαραζόπορτες
+          </span>
+          <span class="price-tag">από 1.320€</span>
+        </label>
+
+        <label class="checkbox-item" data-key="pergola">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workPergola" />
+            Πέργκολες
+          </span>
+          <span class="price-tag">1.300€–8.000€</span>
+        </label>
+      </div>
+
+      <!-- ΚΑΤΗΓΟΡΙΑ 03 -->
+      <div class="category-block">
+        <div class="category-header">
+          <span>03 · Ειδικές Εργασίες</span>
+          <span class="category-hint">Εξειδικευμένες εφαρμογές & τεχνικά έργα</span>
+        </div>
+
+        <label class="checkbox-item" data-key="kitchen_wardrobes">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workKitchenWardrobes" />
+            Ντουλάπες – Κουζίνες
+          </span>
+          <span class="price-tag">3.500€–12.000€</span>
+        </label>
+
+        <label class="checkbox-item" data-key="masonry">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workMasonry" />
+            Χτισίματα
+          </span>
+          <span class="price-tag">18€–35€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="floor_polishing">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workFloorPolishing" />
+            Γυάλισμα Πατωμάτων
+          </span>
+          <span class="price-tag">12€–24€/τ.μ.</span>
+        </label>
+
+        <label class="checkbox-item" data-key="solar_heaters">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workSolarHeaters" />
+            Ηλιακοί Θερμοσίφωνες
+          </span>
+          <span class="price-tag">1.100€–2.200€</span>
+        </label>
+
+        <label class="checkbox-item" data-key="prefab_homes">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workPrefabHomes" />
+            Προκάτ Οικίες
+          </span>
+          <span class="price-tag">Κατόπιν μελέτης</span>
+        </label>
+
+        <label class="checkbox-item" data-key="elevators">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workElevators" />
+            Ανελκυστήρες
+          </span>
+          <span class="price-tag">Κατόπιν μελέτης</span>
+        </label>
+
+        <label class="checkbox-item" data-key="concrete_steel">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workConcreteSteel" />
+            Μπετά – Σίδερα
+          </span>
+          <span class="price-tag">Κατόπιν μελέτης</span>
+        </label>
+
+        <label class="checkbox-item" data-key="awnings_fireplaces">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workAwningsFireplaces" />
+            Τέντες – Τζάκια
+          </span>
+          <span class="price-tag">Κατόπιν αυτοψίας</span>
+        </label>
+
+        <label class="checkbox-item" data-key="building_maintenance">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workBuildingMaintenance" />
+            Συντήρηση Κτιρίων
+          </span>
+          <span class="price-tag">Κατόπιν αυτοψίας</span>
+        </label>
+
+        <label class="checkbox-item" data-key="permits_certs">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workPermitsCerts" />
+            Άδειες – Πιστοποιητικά
+          </span>
+          <span class="price-tag">Κατόπιν μελέτης</span>
+        </label>
+
+        <label class="checkbox-item" data-key="earthworks">
+          <span class="checkbox-left">
+            <input type="checkbox" id="workEarthworks" />
+            Χωματουργικές Εργασίες
+          </span>
+          <span class="price-tag">Κατόπιν αυτοψίας</span>
+        </label>
+      </div>
     </div>
 
     <!-- ΒΗΜΑ 4: ΕΠΙΠΕΔΟ ΥΛΙΚΩΝ -->
     <div class="card">
       <div class="step-title">
         <span class="step-num">4</span>
-        Ποιότητα υλικών που επιθυμείτε
+        Επίπεδο υλικών / προδιαγραφών
       </div>
       <div class="grid-2" id="qualityGroup">
-        <button type="button" class="option-btn" data-value="Οικονομική / Λειτουργική" data-mult="0.88">Οικονομική / Λειτουργική</button>
+        <button type="button" class="option-btn" data-value="Οικονομική / Βασική" data-mult="0.88">Οικονομική / Βασική</button>
         <button type="button" class="option-btn active" data-value="Standard / Ποιοτική" data-mult="1.0">Standard / Ποιοτική</button>
-        <button type="button" class="option-btn" data-value="Premium / Αρχιτεκτονική" data-mult="1.3">Premium / Αρχιτεκτονική</button>
-        <button type="button" class="option-btn" data-value="Δεν είμαι σίγουρος (Θέλω πρόταση)" data-mult="1.0">Θέλω πρόταση μηχανικού</button>
+        <button type="button" class="option-btn" data-value="Premium / Απαιτητική" data-mult="1.25">Premium / Απαιτητική</button>
+        <button type="button" class="option-btn" data-value="Θέλω πρόταση από την εταιρεία" data-mult="1.0">Θέλω πρόταση από την εταιρεία</button>
       </div>
     </div>
 
     <!-- ΕΝΔΕΙΚΤΙΚΗ ΕΚΤΙΜΗΣΗ -->
     <div class="estimate-box">
       <div class="estimate-label">Ενδεικτική Εκτίμηση Κόστους</div>
-      <div class="estimate-range" id="estimateRange">31.500€ – 43.500€</div>
+      <div class="estimate-range" id="estimateRange">52.500€ – 86.300€</div>
+      <div class="estimate-breakdown" id="estimateBreakdown"></div>
       <div class="estimate-note">
-        Η εκτίμηση είναι ενδεικτική και διαμορφώνεται οριστικά μετά από δωρεάν αυτοψία και αποτύπωση του χώρου.
+        Οι τιμές είναι ενδεικτικές και προσαρμόζονται οριστικά μετά από αυτοψία, επιμέτρηση και διευκρίνιση υλικών / ΦΠΑ. Για ειδικά έργα (όπως προκάτ οικίες, ανελκυστήρες, άδειες ή χωματουργικά) η κοστολόγηση καθορίζεται κατόπιν μελέτης/αυτοψίας.
       </div>
     </div>
 
@@ -474,7 +735,7 @@
 
         <div class="field">
           <label for="customerArea">Περιοχή ακινήτου *</label>
-          <input type="text" id="customerArea" placeholder="π.χ. Ηλιούπολη / Γλυφάδα" />
+          <input type="text" id="customerArea" placeholder="π.χ. Ηλιούπολη / Νότια Προάστια" />
         </div>
 
         <div class="field">
@@ -489,16 +750,16 @@
 
         <div class="field full">
           <label for="customerNotes">Σημειώσεις / Τι έχετε στο μυαλό σας</label>
-          <textarea id="customerNotes" rows="3" placeholder="π.χ. Θέλω αλλαγή διαρρύθμισης, καινούργια ηλεκτρολογικά και προσφορά για Εξοικονομώ..."></textarea>
+          <textarea id="customerNotes" rows="3" placeholder="π.χ. Διαστάσεις χώρου, επιπλέον εργασίες, επιθυμητές ημερομηνίες..."></textarea>
         </div>
       </div>
 
       <button type="button" class="btn-primary" id="generateSummaryBtn">
-        📋 1. Δημιουργία Σύνοψης Προσφοράς
+        1. Δημιουργία Σύνοψης Προσφοράς
       </button>
 
       <button type="button" class="btn-viber" id="viberBtn">
-        💜 2. Αποστολή στο Viber
+        2. Αποστολή στο Viber
       </button>
 
       <button type="button" class="btn-secondary" id="copySummaryBtn" style="display: none;">
@@ -514,15 +775,47 @@
     // ΝΟΥΜΕΡΟ ΕΤΑΙΡΕΙΑΣ ΣΤΟ VIBER ΜΕ ΔΙΕΘΝΗ ΚΩΔΙΚΟ 30 (χωρίς + ή κενά)
     const COMPANY_VIBER_PHONE = "306947544489";
 
+    const WORKS = [
+      // 01 · Ανακαινίσεις & Κατασκευές
+      { id: "workFullReno", category: "Ανακαινίσεις & Κατασκευές", label: "Ολική Ανακαίνιση & Κατασκευή", mode: "sqm", min: 700, max: 1150, exclusiveFull: true },
+      { id: "workStudyDesign", category: "Ανακαινίσεις & Κατασκευές", label: "Μελέτη, Σχεδιασμός & Διακόσμηση", mode: "sqm", min: 35, max: 75 },
+      { id: "workEnergyUpgrade", category: "Ανακαινίσεις & Κατασκευές", label: "Ενεργειακή Αναβάθμιση / Αναπαλαίωση", mode: "sqm", min: 120, max: 260 },
+      { id: "workFacadeRepair", category: "Ανακαινίσεις & Κατασκευές", label: "Επισκευές Όψεων", mode: "sqm", min: 25, max: 55 },
+      { id: "workThermoprosopsi", category: "Ανακαινίσεις & Κατασκευές", label: "Θερμοπρόσοψη", mode: "sqm", min: 45, max: 85 },
+
+      // 02 · Οικοδομικές & Τεχνικές Εργασίες
+      { id: "workSecurityDoor", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Πόρτες Ασφαλείας", mode: "fixed", min: 550, max: 1300 },
+      { id: "workDemolition", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Αποξηλώσεις", mode: "sqm", min: 12, max: 25 },
+      { id: "workPainting", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Χρωματισμοί (Ελαιοχρωματισμοί)", mode: "sqm", min: 5, max: 16 },
+      { id: "workFloors", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Επενδύσεις Δαπέδων", mode: "sqm", min: 20, max: 65 },
+      { id: "workElectrical", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Ηλεκτρολογικά", mode: "sqm", min: 35, max: 75 },
+      { id: "workPlumbing", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Υδραυλικά", mode: "sqm", min: 40, max: 85 },
+      { id: "workAluminum", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Αλουμίνια (Κουφώματα)", mode: "sqm", min: 280, max: 650 },
+      { id: "workDrywall", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Γυψοσανίδες", mode: "sqm", min: 18, max: 150 },
+      { id: "workThermalInsulation", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Θερμομόνωση / Στεγανοποίηση", mode: "sqm", min: 16, max: 50 },
+      { id: "workCementScreed", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Τσιμεντοκονίες / Πατητή", mode: "sqm", min: 10, max: 25 },
+      { id: "workIndustrialFloors", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Βιομηχανικά Δάπεδα", mode: "sqm", min: 22, max: 48 },
+      { id: "workGarageDoor", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Γκαραζόπορτες", mode: "fixed", min: 1320, max: 2800 },
+      { id: "workPergola", category: "Οικοδομικές & Τεχνικές Εργασίες", label: "Πέργκολες", mode: "fixed", min: 1300, max: 8000 },
+
+      // 03 · Ειδικές Εργασίες
+      { id: "workKitchenWardrobes", category: "Ειδικές Εργασίες", label: "Ντουλάπες – Κουζίνες", mode: "fixed", min: 3500, max: 12000 },
+      { id: "workMasonry", category: "Ειδικές Εργασίες", label: "Χτισίματα", mode: "sqm", min: 18, max: 35 },
+      { id: "workFloorPolishing", category: "Ειδικές Εργασίες", label: "Γυάλισμα Πατωμάτων", mode: "sqm", min: 12, max: 24 },
+      { id: "workSolarHeaters", category: "Ειδικές Εργασίες", label: "Ηλιακοί Θερμοσίφωνες", mode: "fixed", min: 1100, max: 2200 },
+      { id: "workPrefabHomes", category: "Ειδικές Εργασίες", label: "Προκάτ Οικίες", mode: "custom" },
+      { id: "workElevators", category: "Ειδικές Εργασίες", label: "Ανελκυστήρες", mode: "custom" },
+      { id: "workConcreteSteel", category: "Ειδικές Εργασίες", label: "Μπετά – Σίδερα", mode: "custom" },
+      { id: "workAwningsFireplaces", category: "Ειδικές Εργασίες", label: "Τέντες – Τζάκια", mode: "custom" },
+      { id: "workBuildingMaintenance", category: "Ειδικές Εργασίες", label: "Συντήρηση Κτιρίων", mode: "custom" },
+      { id: "workPermitsCerts", category: "Ειδικές Εργασίες", label: "Άδειες – Πιστοποιητικά", mode: "custom" },
+      { id: "workEarthworks", category: "Ειδικές Εργασίες", label: "Χωματουργικές Εργασίες", mode: "custom" }
+    ];
+
     const sqmSlider = document.getElementById("sqmSlider");
     const sqmText = document.getElementById("sqmText");
     const estimateRange = document.getElementById("estimateRange");
-
-    const workFull = document.getElementById("workFull");
-    const workKitchen = document.getElementById("workKitchen");
-    const workBath = document.getElementById("workBath");
-    const workFrames = document.getElementById("workFrames");
-    const workPaint = document.getElementById("workPaint");
+    const estimateBreakdown = document.getElementById("estimateBreakdown");
 
     const summaryBox = document.getElementById("summaryBox");
     const copySummaryBtn = document.getElementById("copySummaryBtn");
@@ -538,77 +831,96 @@
       return Math.round(num / 100) * 100;
     }
 
+    function getCheckedWorks() {
+      return WORKS.filter((w) => {
+        const el = document.getElementById(w.id);
+        return el && el.checked;
+      });
+    }
+
     function calculateEstimate() {
       const sqm = Number(sqmSlider.value);
       sqmText.textContent = sqm;
 
+      const selected = getCheckedWorks();
       let minCost = 0;
       let maxCost = 0;
+      let hasNumeric = false;
+      let hasCustom = false;
 
-      if (workFull.checked) {
-        minCost += sqm * 420;
-        maxCost += sqm * 580;
-      } else {
-        if (workKitchen.checked) {
-          minCost += 3500;
-          maxCost += 6500;
+      selected.forEach((w) => {
+        if (w.mode === "sqm") {
+          minCost += sqm * w.min;
+          maxCost += sqm * w.max;
+          hasNumeric = true;
+        } else if (w.mode === "fixed") {
+          minCost += w.min;
+          maxCost += w.max;
+          hasNumeric = true;
+        } else if (w.mode === "custom") {
+          hasCustom = true;
         }
-        if (workBath.checked) {
-          minCost += 3200;
-          maxCost += 5800;
-        }
-        if (workFrames.checked) {
-          minCost += sqm * 140;
-          maxCost += sqm * 210;
-        }
-        if (workPaint.checked) {
-          minCost += sqm * 14;
-          maxCost += sqm * 22;
-        }
-      }
-
-      if (minCost === 0 && maxCost === 0) {
-        minCost = sqm * 120;
-        maxCost = sqm * 200;
-      }
+      });
 
       const finalMin = formatEUR(minCost * propertyMult * qualityMult);
       const finalMax = formatEUR(maxCost * propertyMult * qualityMult);
 
-      estimateRange.textContent =
-        finalMin.toLocaleString("el-GR") + "€ – " + finalMax.toLocaleString("el-GR") + "€";
+      if (hasNumeric && !hasCustom) {
+        estimateRange.textContent =
+          finalMin.toLocaleString("el-GR") + "€ – " + finalMax.toLocaleString("el-GR") + "€";
+        estimateBreakdown.textContent = `Επιλεγμένες εργασίες: ${selected.length} · Συντελεστής υλικών/ακινήτου: x${(propertyMult * qualityMult).toFixed(2)}`;
+      } else if (hasNumeric && hasCustom) {
+        estimateRange.textContent =
+          finalMin.toLocaleString("el-GR") + "€ – " + finalMax.toLocaleString("el-GR") + "€ + Ειδικά έργα";
+        estimateBreakdown.textContent = "Τα ειδικά έργα που επιλέξατε κοστολογούνται επιπλέον κατόπιν αυτοψίας/μελέτης.";
+      } else if (hasCustom) {
+        estimateRange.textContent = "Κατόπιν μελέτης / αυτοψίας";
+        estimateBreakdown.textContent = "Οι επιλεγμένες ειδικές εργασίες απαιτούν τεχνική αποτύπωση ή μελέτη.";
+      } else {
+        estimateRange.textContent = "Επιλέξτε εργασία";
+        estimateBreakdown.textContent = "Επιλέξτε μία ή περισσότερες εργασίες στο Βήμα 3 για ενδεικτικό υπολογισμό.";
+      }
 
-      return { sqm, finalMin, finalMax };
+      return {
+        sqm,
+        selected,
+        hasNumeric,
+        hasCustom,
+        finalMin,
+        finalMax
+      };
     }
 
-    function getSelectedWorks() {
-      const list = [];
-      if (workFull.checked) list.push("Ολική Ανακαίνιση");
-      if (workKitchen.checked) list.push("Νέα Κουζίνα & Υδραυλικά");
-      if (workBath.checked) list.push("Ανακαίνιση Μπάνιου");
-      if (workFrames.checked) list.push("Κουφώματα / Θερμοπρόσοψη");
-      if (workPaint.checked) list.push("Ελαιοχρωματισμοί");
-      return list.length ? list.join(", ") : "Ενδεικτική εκτίμηση χώρου";
+    function getSelectedWorksText(selected) {
+      if (!selected.length) return "Καμία επιλεγμένη εργασία";
+      return selected.map((w) => `${w.label} [${w.category}]`).join(", ");
     }
 
     function buildSummaryText() {
-      const { sqm, finalMin, finalMax } = calculateEstimate();
+      const { sqm, selected, hasNumeric, hasCustom, finalMin, finalMax } = calculateEstimate();
       const name = document.getElementById("customerName").value.trim() || "Μη συμπληρωμένο";
       const phone = document.getElementById("customerPhone").value.trim() || "Μη συμπληρωμένο";
       const area = document.getElementById("customerArea").value.trim() || "Μη συμπληρωμένη";
       const timeline = document.getElementById("customerTimeline").value;
       const notes = document.getElementById("customerNotes").value.trim() || "Καμία επιπλέον σημείωση";
 
+      let costText = "Κατόπιν μελέτης / αυτοψίας";
+      if (hasNumeric && !hasCustom) {
+        costText = `${finalMin.toLocaleString("el-GR")}€ – ${finalMax.toLocaleString("el-GR")}€ (ενδεικτικά)`;
+      } else if (hasNumeric && hasCustom) {
+        costText = `${finalMin.toLocaleString("el-GR")}€ – ${finalMax.toLocaleString("el-GR")}€ + Ειδικά έργα κατόπιν αυτοψίας/μελέτης`;
+      }
+
       return (
-        `ΝΕΟ ΑΙΤΗΜΑ ΠΡΟΣΦΟΡΑΣ ΑΝΑΚΑΙΝΙΣΗΣ\n` +
+        `ΝΕΟ ΑΙΤΗΜΑ ΠΡΟΣΦΟΡΑΣ & ΕΚΤΙΜΗΣΗΣ\n` +
         `------------------------------------\n` +
         `• Πελάτης: ${name}\n` +
         `• Τηλέφωνο: ${phone}\n` +
         `• Περιοχή: ${area}\n` +
         `• Ακίνητο: ${propertyType} (${sqm} τ.μ.)\n` +
-        `• Εργασίες: ${getSelectedWorks()}\n` +
-        `• Ποιότητα υλικών: ${qualityName}\n` +
-        `• Ενδεικτικό κόστος: ${finalMin.toLocaleString("el-GR")}€ – ${finalMax.toLocaleString("el-GR")}€\n` +
+        `• Εργασίες: ${getSelectedWorksText(selected)}\n` +
+        `• Επίπεδο υλικών: ${qualityName}\n` +
+        `• Ενδεικτικό κόστος: ${costText}\n` +
         `• Χρονικός ορίζοντας: ${timeline}\n` +
         `• Σημειώσεις: ${notes}`
       );
@@ -629,6 +941,30 @@
       summaryBox.textContent = text;
       summaryBox.style.display = "block";
       copySummaryBtn.style.display = "inline-flex";
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        document.body.removeChild(textarea);
+        return false;
+      }
     }
 
     function setupOptionGroup(groupId, onSelect) {
@@ -656,14 +992,22 @@
     document.querySelectorAll(".checkbox-item").forEach((item) => {
       const cb = item.querySelector("input[type='checkbox']");
       cb.addEventListener("change", () => {
-        if (cb.id === "workFull" && cb.checked) {
-          [workKitchen, workBath, workFrames, workPaint].forEach((sub) => {
-            sub.checked = false;
-            sub.closest(".checkbox-item").classList.remove("checked");
+        if (cb.id === "workFullReno" && cb.checked) {
+          WORKS.forEach((w) => {
+            if (w.id !== "workFullReno") {
+              const otherCb = document.getElementById(w.id);
+              if (otherCb) {
+                otherCb.checked = false;
+                otherCb.closest(".checkbox-item").classList.remove("checked");
+              }
+            }
           });
-        } else if (cb.id !== "workFull" && cb.checked) {
-          workFull.checked = false;
-          workFull.closest(".checkbox-item").classList.remove("checked");
+        } else if (cb.id !== "workFullReno" && cb.checked) {
+          const fullCb = document.getElementById("workFullReno");
+          if (fullCb) {
+            fullCb.checked = false;
+            fullCb.closest(".checkbox-item").classList.remove("checked");
+          }
         }
 
         item.classList.toggle("checked", cb.checked);
@@ -678,29 +1022,28 @@
       const text = buildSummaryText();
       showSummaryBox(text);
       toastMsg.style.color = "#34d399";
-      toastMsg.textContent = "Η σύνοψη δημιουργήθηκε! Πάτα «Αποστολή στο Viber».";
+      toastMsg.textContent = "Η σύνοψη δημιουργήθηκε! Πάτα «2. Αποστολή στο Viber» ή «Αντιγραφή Κειμένου Αιτήματος».";
     });
 
-    viberBtn.addEventListener("click", () => {
+    viberBtn.addEventListener("click", async () => {
       if (!validateContact()) return;
       const text = buildSummaryText();
       showSummaryBox(text);
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
+      await copyToClipboard(text);
 
       toastMsg.style.color = "#c4b5fd";
-      toastMsg.textContent = "Ανοίγει το Viber! Το κείμενο αντιγράφηκε αυτόματα — πάτα επικόλληση στη συνομιλία.";
-      window.location.href = `viber://chat?number=${COMPANY_VIBER_PHONE}`;
+      toastMsg.textContent = "Ανοίγει το Viber! Το κείμενο αντιγράφηκε — κάνε επικόλληση στη συνομιλία.";
+      window.location.href = `viber://chat?number=${encodeURIComponent(COMPANY_VIBER_PHONE)}`;
     });
 
-    copySummaryBtn.addEventListener("click", () => {
+    copySummaryBtn.addEventListener("click", async () => {
       const text = buildSummaryText();
-      navigator.clipboard.writeText(text).then(() => {
-        toastMsg.style.color = "#34d399";
-        toastMsg.textContent = "Αντιγράφηκε στο πρόχειρο!";
-      });
+      const copied = await copyToClipboard(text);
+      toastMsg.style.color = copied ? "#34d399" : "#fbbf24";
+      toastMsg.textContent = copied
+        ? "Αντιγράφηκε στο πρόχειρο!"
+        : "Δεν ήταν δυνατή η αυτόματη αντιγραφή — μπορείς να αντιγράψεις το κείμενο από το πλαίσιο σύνοψης.";
     });
 
     calculateEstimate();
